@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Standard Calculator</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#f2f2f2;
+}
+
+.header{
+    margin-top:20px;
+}
+
+.header img{
+    width:80px;
+}
+
+.school-name{
+    font-weight:bold;
+    font-size:20px;
+}
+
+.school-sub{
+    font-size:16px;
+}
+
+.calculator{
+    margin:30px auto;
+    width:220px;
+    background:#ddd;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 0 10px gray;
+}
+
+#display{
+    width:200px;
+    height:40px;
+    font-size:22px;
+    text-align:right;
+    margin-bottom:10px;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:5px;
+}
+
+button{
+    height:40px;
+    font-size:16px;
+}
+
+.clear{
+    width:100%;
+    margin-top:10px;
+}
+</style>
+
+<script>
+
+function press(val){
+    document.getElementById("display").value += val;
+}
+
+function calculate(){
+    try{
+        document.getElementById("display").value =
+        eval(document.getElementById("display").value);
+    }catch{
+        alert("Invalid calculation");
+    }
+}
+
+function clearDisplay(){
+    document.getElementById("display").value="";
+}
+
+function developer(){
+    alert("Developer Information:\nName: Your Name\nCourse: BSIT\nSchool: Northwestern Mindanao State College of Science and Technology");
+}
+
+function appInfo(){
+    alert("Application Information:\nStandard Web Calculator\nPerforms basic arithmetic operations.");
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+    <img src="logo.png" alt="School Logo">
+    <div class="school-name">Northwestern Mindanao State College of Science and Technology</div>
+    <div class="school-sub">Labuyo, Tangub City</div>
+</div>
+
+<h2>Standard Calculator</h2>
+
+<div class="calculator">
+
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('+')">+</button>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('-')">-</button>
+
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('*')">*</button>
+
+<button onclick="developer()">A</button>
+<button onclick="press('0')">0</button>
+<button onclick="appInfo()">B</button>
+<button onclick="press('/')">/</button>
+
+<button onclick="calculate()">=</button>
+
+</div>
+
+<button class="clear" onclick="clearDisplay()">Clear</button>
+
+</div>
+
+</body>
+</html>
